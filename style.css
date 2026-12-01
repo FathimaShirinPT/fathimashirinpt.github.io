@@ -1,82 +1,128 @@
-/* Color Palette Extracted from Artwork:
-   Dark Navy Teal | Deep Petrol Teal | Burnt Rust | Ochre Brown | Vibrant Warm Orange | Light Powder Teal
-*/
+
+/* ==========================================
+   FATHIMA SHIRIN P T — ACADEMIC PORTFOLIO
+   Bright, warm and vibrant colour palette
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
     /* LIGHT MODE */
-    --bg-color: #f6f8f9;
+    --bg-color: #fff8f0;
     --card-bg: #ffffff;
-    --text-primary: #152228;
-    --text-muted: #485c66;
+    --text-primary: #34443d;
+    --text-muted: #68766e;
 
-    --primary-accent: #20414d;
-    --secondary-accent: #bb400e;
-    --highlight: #9c4f10;
+    --primary-accent: #315b4a;
+    --secondary-accent: #e47762;
+    --highlight: #d99b35;
 
-    --border-color: #d8e2e6;
-    --card-border: #bb400e;
-    --tag-bg: #eaf0f2;
+    --border-color: #eadfd2;
+    --card-border: #e47762;
+    --tag-bg: #fce9df;
 
-    /* Added for CV */
-    --badge-bg: #bb400e;
-    --accent-color: #bb400e;
+    --badge-bg: #e47762;
+    --accent-color: #e47762;
+
+    --soft-green: #e3f0df;
+    --soft-yellow: #fff1c9;
+    --soft-blue: #e5edf9;
 }
 
 [data-theme="dark"] {
     /* DARK MODE */
-    --bg-color: #0f181c;
-    --card-bg: #18252c;
-    --text-primary: #e6f0f3;
-    --text-muted: #9bb0b8;
+    --bg-color: #172b27;
+    --card-bg: #203832;
+    --text-primary: #f7eee3;
+    --text-muted: #c0cec5;
 
-    --primary-accent: #a4c4cc;
-    --secondary-accent: #f07826;
-    --highlight: #d15d19;
+    --primary-accent: #b8d9bd;
+    --secondary-accent: #ff9b80;
+    --highlight: #f4cd72;
 
-    --border-color: #2a3c45;
-    --card-border: #f07826;
-    --tag-bg: #23343c;
+    --border-color: #38534a;
+    --card-border: #ff9b80;
+    --tag-bg: #304b41;
 
-    /* Added for CV */
-    --badge-bg: #f07826;
-    --accent-color: #f07826;
+    --badge-bg: #e47762;
+    --accent-color: #ff9b80;
+
+    --soft-green: #304b41;
+    --soft-yellow: #514832;
+    --soft-blue: #34465a;
 }
 
-/* ===========================
-   Base Reset & Typography
-=========================== */
+/* ==========================================
+   RESET & TYPOGRAPHY
+========================================== */
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    transition: background-color 0.25s ease,
-                color 0.25s ease,
-                border-color 0.25s ease;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
+    font-family: 'Nunito Sans', sans-serif;
     background: var(--bg-color);
     color: var(--text-primary);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    line-height: 1.6;
+    line-height: 1.75;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
 }
 
-/* ===========================
-   Header & Navigation
-=========================== */
+h1, h2, h3, h4 {
+    font-family: 'Lora', serif;
+    color: var(--primary-accent);
+    line-height: 1.35;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--secondary-accent);
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--highlight);
+}
+
+/* ==========================================
+   HEADER & NAVIGATION
+========================================== */
 
 header {
     background: var(--card-bg);
-    border-top: 5px solid var(--primary-accent);
+    border-top: 5px solid var(--secondary-accent);
     border-bottom: 1px solid var(--border-color);
 }
 
 nav {
-    max-width: 850px;
+    max-width: 1000px;
     margin: 0 auto;
     display: flex;
     justify-content: flex-end;
@@ -94,14 +140,16 @@ nav {
     display: flex;
     list-style: none;
     gap: 1.5rem;
+    flex-wrap: wrap;
 }
 
 .nav-links a {
     text-decoration: none;
     color: var(--text-muted);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 800;
     text-transform: lowercase;
+    padding-bottom: 5px;
 }
 
 .nav-links a:hover,
@@ -110,70 +158,73 @@ nav {
     border-bottom: 2px solid var(--secondary-accent);
 }
 
-/* ===========================
-   Theme Toggle
-=========================== */
+/* ==========================================
+   THEME TOGGLE
+========================================== */
 
 .theme-toggle {
     background: var(--tag-bg);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
-    padding: 0.4rem 0.8rem;
-    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
     cursor: pointer;
-    font-size: 1rem;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
 }
 
-/* ===========================
-   Layout
-=========================== */
+.theme-toggle:hover {
+    background: var(--soft-yellow);
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
 
 main {
     flex: 1;
-    max-width: 850px;
+    max-width: 1000px;
     width: 100%;
-    margin: 2rem auto 3rem;
+    margin: 3rem auto;
     padding: 0 2rem;
 }
 
-/* ===========================
-   Typography
-=========================== */
-
-h1,
-h2,
-h3 {
-    color: var(--primary-accent);
-}
-
-a {
-    color: var(--secondary-accent);
-}
-
-/* ===========================
-   Cards
-=========================== */
+/* ==========================================
+   CARDS
+========================================== */
 
 .card,
 .cv-card,
 .projects-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-left: 4px solid var(--card-border);
-    border-radius: 8px;
+    border-left: 5px solid var(--card-border);
+    border-radius: 16px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 6px 20px rgba(80, 62, 40, 0.06);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background-color 0.25s ease;
 }
 
-/* ===========================
-   CV Page
-=========================== */
+.card:hover,
+.cv-card:hover,
+.projects-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(80, 62, 40, 0.10);
+}
+
+/* ==========================================
+   CV PAGE
+========================================== */
 
 .cv-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     margin-bottom: 2rem;
 }
 
@@ -185,12 +236,12 @@ a {
 }
 
 .pdf-link:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 .pdf-icon {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     fill: var(--accent-color);
 }
 
@@ -201,38 +252,31 @@ a {
 }
 
 .info-label {
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--primary-accent);
 }
 
 .info-value a {
     color: var(--secondary-accent);
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .info-value a:hover {
     text-decoration: underline;
 }
 
-/* ===========================
-   Education
-=========================== */
+/* ==========================================
+   EDUCATION
+========================================== */
 
 .edu-item {
     display: flex;
     align-items: flex-start;
-    gap: 1.5rem;
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.edu-item {
-    display: flex;
     gap: 2rem;
     padding-bottom: 1.5rem;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--border-color);
-    align-items: flex-start;
 }
 
 .edu-item:last-child {
@@ -242,22 +286,22 @@ a {
 }
 
 .date-badge {
-    background: var(--secondary-accent);
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.4rem 0.8rem;
-    border-radius: 4px;
-    width: 120px;
+    background: var(--badge-bg);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.45rem 0.9rem;
+    border-radius: 30px;
+    width: 125px;
     text-align: center;
     flex-shrink: 0;
     white-space: nowrap;
 }
 
 .edu-details h3 {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.3rem;
 }
 
 .edu-details .institution {
@@ -269,7 +313,7 @@ a {
 .edu-details ul {
     list-style: none;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     padding-left: 0;
 }
 
@@ -278,33 +322,55 @@ a {
 }
 
 .edu-details li::before {
-    content: "◦ ";
+    content: "✦ ";
+    color: var(--secondary-accent);
 }
 
-
-
-/* ===========================
-   Footer
-=========================== */
+/* ==========================================
+   FOOTER
+========================================== */
 
 footer {
     text-align: center;
     padding: 2rem;
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     border-top: 1px solid var(--border-color);
+    background: var(--card-bg);
 }
 
-/* ===========================
-   Responsive
-=========================== */
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
 @media (max-width: 700px) {
 
-    nav,
+    nav {
+        padding: 1rem;
+        justify-content: center;
+    }
+
+    .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 1rem;
+    }
+
     main {
-        padding-left: 1rem;
-        padding-right: 1rem;
+        padding: 0 1rem;
+        margin: 2rem auto;
+    }
+
+    .card,
+    .cv-card,
+    .projects-card {
+        padding: 1.3rem;
+        border-radius: 13px;
     }
 
     .edu-item {
@@ -318,10 +384,28 @@ footer {
 
     .info-grid {
         grid-template-columns: 1fr;
-        row-gap: 0.5rem;
+        row-gap: 0.4rem;
     }
 
     .info-label {
-        margin-top: 0.5rem;
+        margin-top: 0.6rem;
+    }
+
+    .cv-header {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+    .nav-links {
+        gap: 0.7rem;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .cv-header {
+        flex-wrap: wrap;
     }
 }
