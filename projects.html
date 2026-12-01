@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Research interests and project areas of Fathima Shirin P T.">
+
+    <meta name="description" content="Research interests and academic project areas of Fathima Shirin P T.">
 
     <title>Projects | Fathima Shirin P T</title>
 
@@ -12,32 +13,36 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=8">
     <script src="theme.js" defer></script>
 
     <style>
         :root {
-            --page-bg: #f4f5ff;
-            --surface: #ffffff;
-            --text: #1c2140;
-            --muted: #626b8b;
-            --navy: #3447b5;
-            --accent: #7650ff;
-            --border: #dfe2ff;
-            --soft: #e8eaff;
-            --shadow: 0 12px 35px rgba(50, 60, 150, 0.10);
+            --page-bg: #F5F6FC;
+            --surface: #FFFFFF;
+            --text: #252B50;
+            --muted: #68708D;
+            --navy: #344A9A;
+            --accent: #536DFE;
+            --purple: #9275DB;
+            --cyan: #79DCEB;
+            --border: #E1E5F5;
+            --soft: #ECEEFF;
+            --shadow: 0 10px 30px rgba(40, 50, 110, 0.07);
         }
 
         [data-theme="dark"] {
-            --page-bg: #0d1230;
-            --surface: #171e42;
-            --text: #f2f3ff;
-            --muted: #b8c3eb;
-            --navy: #a9b8ff;
-            --accent: #36e5ff;
-            --border: #303960;
-            --soft: #202b58;
-            --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+            --page-bg: #171D3B;
+            --surface: #252B50;
+            --text: #F5F6FC;
+            --muted: #B8C0DE;
+            --navy: #AAB9FF;
+            --accent: #79DCEB;
+            --purple: #B49AEF;
+            --cyan: #79DCEB;
+            --border: #394269;
+            --soft: #303960;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         * {
@@ -59,19 +64,19 @@
         }
 
         a {
-            color: var(--navy);
+            color: var(--accent);
             text-decoration: none;
         }
 
         a:hover {
-            color: var(--accent);
+            color: var(--purple);
         }
 
         .site-header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: var(--page-bg);
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
         }
 
@@ -120,7 +125,7 @@
 
         .theme-toggle {
             border: 1px solid var(--border);
-            background: var(--surface);
+            background: var(--soft);
             color: var(--text);
             border-radius: 50px;
             padding: 8px 13px;
@@ -130,7 +135,7 @@
         }
 
         .theme-toggle:hover {
-            border-color: #9b5cff;
+            border-color: var(--purple);
         }
 
         main {
@@ -148,7 +153,7 @@
             display: inline-block;
             padding: 7px 14px;
             border-radius: 30px;
-            border: 1px solid #9b5cff;
+            border: 1px solid var(--border);
             background: var(--soft);
             color: var(--navy);
             font-size: 13px;
@@ -178,7 +183,7 @@
             padding: 35px;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 20px;
+            border-radius: 18px;
             box-shadow: var(--shadow);
         }
 
@@ -215,7 +220,7 @@
 
         .tag:hover {
             transform: translateY(-4px);
-            border-color: #9b5cff;
+            border-color: var(--purple);
         }
 
         .tag-icon {
@@ -227,26 +232,26 @@
             height: 43px;
             border-radius: 12px;
             background: var(--soft);
-            color: #4263ff;
+            color: var(--accent);
             font-size: 20px;
         }
 
         .tag:nth-child(2) .tag-icon {
-            color: #9b5cff;
+            color: var(--purple);
         }
 
         .tag:nth-child(3) .tag-icon {
-            color: #168da9;
+            color: #348DA7;
         }
 
         .tag:nth-child(4) .tag-icon {
-            color: #7650ff;
+            color: var(--purple);
         }
 
         .note {
             margin-top: 30px;
             padding: 20px 23px;
-            border-left: 4px solid #36e5ff;
+            border-left: 4px solid var(--cyan);
             border-radius: 10px;
             background: var(--soft);
             color: var(--muted);
@@ -257,6 +262,7 @@
             margin-top: 30px;
             padding: 28px;
             border-top: 1px solid var(--border);
+            background: var(--surface);
             text-align: center;
             color: var(--muted);
             font-size: 13px;
