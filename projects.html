@@ -1,71 +1,397 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Fathima Shirin</title>
-    <link rel="stylesheet" href="style.css?v=4">
-    <script src="theme.js"></script>
+    <meta name="description" content="Research interests and project areas of Fathima Shirin P T.">
+
+    <title>Projects | Fathima Shirin P T</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=6">
+    <script src="theme.js" defer></script>
+
     <style>
-        .projects-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 2rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        :root {
+            --page-bg: #f4f5ff;
+            --surface: #ffffff;
+            --text: #1c2140;
+            --muted: #626b8b;
+            --navy: #3447b5;
+            --accent: #7650ff;
+            --border: #dfe2ff;
+            --soft: #e8eaff;
+            --shadow: 0 12px 35px rgba(50, 60, 150, 0.10);
         }
 
-        .projects-card h1 {
-            font-size: 1.8rem;
-            font-weight: 400;
-            margin-bottom: 1.5rem;
-            color: var(--text-primary);
+        [data-theme="dark"] {
+            --page-bg: #0d1230;
+            --surface: #171e42;
+            --text: #f2f3ff;
+            --muted: #b8c3eb;
+            --navy: #a9b8ff;
+            --accent: #36e5ff;
+            --border: #303960;
+            --soft: #202b58;
+            --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: var(--text);
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--page-bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1120px;
+            margin: auto;
+            padding: 15px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: var(--navy);
+            font-family: 'Lora', serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 50px;
+            padding: 8px 13px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .theme-toggle:hover {
+            border-color: #9b5cff;
+        }
+
+        main {
+            max-width: 1120px;
+            min-height: 75vh;
+            margin: auto;
+            padding: 75px 28px;
+        }
+
+        .page-intro {
+            margin-bottom: 38px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 30px;
+            border: 1px solid #9b5cff;
+            background: var(--soft);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+            color: var(--navy);
+            line-height: 1.3;
+        }
+
+        .page-intro h1 {
+            margin: 20px 0 12px;
+            font-size: clamp(36px, 5vw, 48px);
+            font-weight: 600;
+        }
+
+        .page-intro p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .projects-card {
+            padding: 35px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .projects-card h2 {
+            margin: 0 0 12px;
+            font-size: 25px;
+        }
+
+        .projects-card > p {
+            color: var(--muted);
+            margin: 0 0 25px;
         }
 
         .keywords-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .tag {
-            background: var(--tag-bg);
-            border: 1px solid var(--border-color);
-            padding: 0.5rem 1.1rem;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 90px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--page-bg);
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 800;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .tag:hover {
+            transform: translateY(-4px);
+            border-color: #9b5cff;
+        }
+
+        .tag-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: var(--soft);
+            color: #4263ff;
+            font-size: 20px;
+        }
+
+        .tag:nth-child(2) .tag-icon {
+            color: #9b5cff;
+        }
+
+        .tag:nth-child(3) .tag-icon {
+            color: #168da9;
+        }
+
+        .tag:nth-child(4) .tag-icon {
+            color: #7650ff;
+        }
+
+        .note {
+            margin-top: 30px;
+            padding: 20px 23px;
+            border-left: 4px solid #36e5ff;
+            border-radius: 10px;
+            background: var(--soft);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 28px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 760px) {
+            .nav-container {
+                padding: 13px 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-right {
+                gap: 14px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            main {
+                padding: 50px 22px;
+            }
+
+            .projects-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                justify-content: center;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .keywords-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-intro h1 {
+                font-size: 36px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <header>
-        <nav>
+    <header class="site-header">
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+                Fathima Shirin P T
+            </a>
+
             <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="index.html">about</a></li>
-                    <li><a href="projects.html" class="active">projects</a></li>
-                    <li><a href="cv.html">cv</a></li>
-                </ul>
-                <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+                <nav aria-label="Main navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html" class="active">Projects</a></li>
+                        <li><a href="cv.html">CV</a></li>
+                    </ul>
+                </nav>
+
+                <button
+                    class="theme-toggle"
+                    onclick="toggleTheme()"
+                    aria-label="Toggle dark mode">
+                    ☾ / ☀
+                </button>
             </div>
-        </nav>
+
+        </div>
     </header>
 
     <main>
-        <div class="projects-card">
-            <h1>Projects</h1>
+
+        <section class="page-intro">
+            <span class="eyebrow">Research & Academic Work</span>
+
+            <h1>Projects & Interests</h1>
+
+            <p>
+                A glimpse into my academic work, research interests,
+                and areas of exploration in physics and materials science.
+            </p>
+        </section>
+
+        <section class="projects-card">
+
+            <h2>Research Areas</h2>
+
+            <p>
+                Some of the areas connected to my academic and research journey.
+            </p>
+
             <div class="keywords-grid">
-                <span class="tag">Ph.D. Research</span>
-                <span class="tag">Computational Analysis</span>
-                <span class="tag">Engineering Simulations</span>
-                <span class="tag">NIT Calicut Studies</span>
+
+                <div class="tag">
+                    <span class="tag-icon">⚛</span>
+                    <span>Ph.D. Research</span>
+                </div>
+
+                <div class="tag">
+                    <span class="tag-icon">⌘</span>
+                    <span>Computational Analysis</span>
+                </div>
+
+                <div class="tag">
+                    <span class="tag-icon">◇</span>
+                    <span>Engineering Simulations</span>
+                </div>
+
+                <div class="tag">
+                    <span class="tag-icon">⌬</span>
+                    <span>NIT Calicut Studies</span>
+                </div>
+
             </div>
-        </div>
+
+            <div class="note">
+                This page will grow as I add details about my research,
+                academic projects, and related work.
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>&copy; 2026 Fathima Shirin</footer>
+    <footer>
+        © 2026 Fathima Shirin P T · Academic Portfolio
+    </footer>
 
 </body>
 </html>
