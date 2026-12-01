@@ -1,141 +1,813 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Fathima Shirin P T</title>
 
-    <link rel="stylesheet" href="style.css?v=5">
-    <script src="theme.js"></script>
+    <meta name="description"
+        content="Curriculum Vitae of Fathima Shirin P T, Physics researcher at National Institute of Technology Calicut.">
+
+    <meta name="author" content="Fathima Shirin P T">
+
+    <title>Academic CV | Fathima Shirin P T</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Existing Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=6">
+
+    <script src="theme.js" defer></script>
+
+    <style>
+
+        :root {
+            --page-bg: #f8f8f5;
+            --surface: #ffffff;
+            --text: #202b38;
+            --muted: #687586;
+            --navy: #183653;
+            --accent: #a17b50;
+            --border: #e6e8e8;
+            --soft: #edf1f3;
+            --shadow: 0 10px 30px rgba(25, 45, 65, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --page-bg: #111c28;
+            --surface: #192838;
+            --text: #edf2f6;
+            --muted: #aab7c4;
+            --navy: #d3e1ed;
+            --accent: #d6b487;
+            --border: #304254;
+            --soft: #223648;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1120px;
+            margin: auto;
+            min-height: 76px;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--soft);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* MAIN CONTAINER */
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 65px 28px 85px;
+        }
+
+        /* PAGE HEADER */
+
+        .page-intro {
+            margin-bottom: 42px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .page-intro h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.7rem);
+            font-weight: 500;
+            color: var(--navy);
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+
+        .page-intro p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .academic-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--soft);
+            color: var(--navy);
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-size: 0.83rem;
+            font-weight: 600;
+        }
+
+        .pdf-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #183653;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.87rem;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .pdf-button:hover {
+            background: #294d6d;
+            transform: translateY(-2px);
+        }
+
+        .pdf-button svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+        }
+
+        /* CV SECTIONS */
+
+        .cv-section {
+            margin-bottom: 42px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .section-number {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            background: var(--soft);
+            color: var(--accent);
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        /* INFORMATION CARD */
+
+        .cv-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            row-gap: 20px;
+            column-gap: 25px;
+        }
+
+        .info-label {
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: var(--text);
+            font-size: 0.94rem;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .info-value a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* EDUCATION TIMELINE */
+
+        .timeline {
+            position: relative;
+            margin-left: 15px;
+            padding-left: 32px;
+            border-left: 2px solid var(--border);
+        }
+
+        .edu-item {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-item::before {
+            content: "";
+            position: absolute;
+            left: -40px;
+            top: 7px;
+            width: 14px;
+            height: 14px;
+            background: var(--surface);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: var(--soft);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+        }
+
+        .edu-details h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 0 0 5px;
+        }
+
+        .institution {
+            color: var(--muted);
+            font-size: 0.91rem;
+            font-weight: 600;
+            margin: 0 0 12px;
+        }
+
+        .edu-details ul {
+            margin: 10px 0 0;
+            padding-left: 20px;
+        }
+
+        .edu-details li {
+            color: var(--muted);
+            font-size: 0.91rem;
+            line-height: 1.8;
+        }
+
+        /* THESIS */
+
+        .thesis-card {
+            background: var(--soft);
+            padding: 22px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            margin-top: 14px;
+        }
+
+        .thesis-label {
+            display: block;
+            color: var(--accent);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .thesis-card p {
+            color: var(--text);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* RESEARCH INTERESTS */
+
+        .interest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .interest-item {
+            background: var(--soft);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 11px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            padding: 25px;
+            text-align: center;
+            font-size: 0.83rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 650px) {
+
+            main {
+                padding: 40px 20px 60px;
+            }
+
+            nav {
+                padding: 12px 18px;
+            }
+
+            .nav-right {
+                gap: 14px;
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            .cv-card {
+                padding: 22px 18px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                row-gap: 5px;
+            }
+
+            .info-value {
+                margin-bottom: 13px;
+            }
+
+            .header-actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section-heading h2 {
+                font-size: 1.5rem;
+            }
+
+            .timeline {
+                margin-left: 9px;
+                padding-left: 27px;
+            }
+
+            .edu-item::before {
+                left: -35px;
+            }
+
+            .edu-details h3 {
+                font-size: 1.18rem;
+            }
+        }
+
+        @media print {
+
+            header,
+            footer,
+            .pdf-button {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            main {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .cv-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .cv-section {
+                break-inside: avoid;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-<header>
-    <nav>
-        <div class="nav-right">
-            <ul class="nav-links">
-                <li><a href="index.html">about</a></li>
-                <li><a href="projects.html">projects</a></li>
-                <li><a href="cv.html" class="active">cv</a></li>
-            </ul>
+    <!-- NAVIGATION -->
 
-            <button class="theme-toggle"
+    <header>
+
+        <nav>
+
+            <div class="nav-right">
+
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html">About</a>
+                    </li>
+
+                    <li>
+                        <a href="projects.html">Projects</a>
+                    </li>
+
+                    <li>
+                        <a href="cv.html" class="active">CV</a>
+                    </li>
+
+                </ul>
+
+                <button
+                    class="theme-toggle"
                     id="themeBtn"
                     onclick="toggleTheme()"
                     aria-label="Toggle theme">
-                ☀️
-            </button>
-        </div>
-    </nav>
-</header>
 
-<main>
+                    ☀️
 
-    <!-- Header -->
-    <div class="cv-header">
-        <h1>Curriculum Vitae</h1>
+                </button>
 
-        <a href="your-resume.pdf"
-           class="pdf-link"
-           target="_blank"
-           title="Download PDF">
-
-            <svg class="pdf-icon" viewBox="0 0 24 24">
-                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9.5 8.5c0 .8-.7 1.5-1.5 1.5H7v2H5.5V9H8c.8 0 1.5.7 1.5 1.5v1zm5 2c0 .8-.7 1.5-1.5 1.5h-2.5V9H13c.8 0 1.5.7 1.5 1.5v3zm4-3.5h-3v1.5h2v1.5h-2V15h-1.5V9h4.5v1.5zM7 10.5h1v1H7v-1zm5 0h1v3h-1v-3z"/>
-            </svg>
-
-        </a>
-    </div>
-
-    <!-- General Information -->
-
-    <div class="cv-card">
-
-        <h2>General Information</h2>
-
-        <div class="info-grid">
-
-            <div class="info-label">Full Name</div>
-            <div class="info-value">Fathima Shirin P T</div>
-
-            <div class="info-label">Current Affiliation</div>
-            <div class="info-value">
-                National Institute of Technology Calicut
             </div>
 
-            <div class="info-label">E-mail</div>
-            <div class="info-value">
-                <a href="mailto:fathima_p250546ph@nitc.ac.in">
-                    fathima_p250546ph@nitc.ac.in
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-intro">
+
+            <span class="eyebrow">
+                Academic Profile
+            </span>
+
+            <h1>Curriculum Vitae</h1>
+
+            <p>
+                Academic background, research interests
+                and educational qualifications.
+            </p>
+
+            <div class="header-actions">
+
+                <div class="academic-tag">
+                    ⚛ Physics Researcher
+                </div>
+
+                <a href="your-resume.pdf"
+                   class="pdf-button"
+                   download>
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9.5 8.5c0 .8-.7 1.5-1.5 1.5H7v2H5.5V9H8c.8 0 1.5.7 1.5 1.5v1zm5 2c0 .8-.7 1.5-1.5 1.5h-2.5V9H13c.8 0 1.5.7 1.5 1.5v3zm4-3.5h-3v1.5h2v1.5h-2V15h-1.5V9h4.5v1.5z"/>
+                    </svg>
+
+                    Download CV
+
                 </a>
+
             </div>
 
-        </div>
+        </section>
 
-    </div>
 
-    <!-- Education -->
+        <!-- GENERAL INFORMATION -->
 
-   <div class="cv-card">
-    <h2>Education</h2>
+        <section class="cv-section">
 
-    <div class="edu-item">
-        <div class="date-badge">2025 - PRESENT</div>
+            <div class="section-heading">
 
-        <div class="edu-details">
-            <h3>Ph.D. in Physics</h3>
-            <p class="institution">
-                National Institute of Technology Calicut
-            </p>
+                <span class="section-number">01</span>
 
-            <ul>
-                <li>Under the supervision of Dr. Ram Ajor Maurya</li>
-            </ul>
-        </div>
-    </div>
+                <h2>General Information</h2>
 
-    <div class="edu-item">
-        <div class="date-badge">2020 - 2022</div>
+            </div>
 
-        <div class="edu-details">
-            <h3>M.Sc. Physics</h3>
+            <div class="cv-card">
 
-            <p class="institution">
-                National Institute of Technology Tiruchirappalli
-            </p>
+                <div class="info-grid">
 
-            <ul>
-                <li>
-                    Thesis –
-                    <i>
-                        Effect of dipolar interaction on the heating characteristics
-                        of Mn-doped Fe<sub>3</sub>O<sub>4</sub>
-                    </i>
-                </li>
-            </ul>
-        </div>
-    </div>
+                    <div class="info-label">
+                        Full Name
+                    </div>
 
-    <div class="edu-item">
-        <div class="date-badge">2017 - 2020</div>
+                    <div class="info-value">
+                        Fathima Shirin P T
+                    </div>
 
-        <div class="edu-details">
-            <h3>B.Sc. Physics</h3>
 
-            <p class="institution">
-                Hindu College, University of Delhi
-            </p>
-        </div>
-    </div>
-</div>
+                    <div class="info-label">
+                        Current Position
+                    </div>
 
-</div>
-</main>
+                    <div class="info-value">
+                        Ph.D. Scholar in Physics
+                    </div>
 
-<footer>
-    &copy; 2026 Fathima Shirin
-</footer>
+
+                    <div class="info-label">
+                        Current Affiliation
+                    </div>
+
+                    <div class="info-value">
+                        National Institute of Technology Calicut
+                    </div>
+
+
+                    <div class="info-label">
+                        E-mail
+                    </div>
+
+                    <div class="info-value">
+
+                        <a href="mailto:fathima_p250546ph@nitc.ac.in">
+                            fathima_p250546ph@nitc.ac.in
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+
+        <section class="cv-section">
+
+            <div class="section-heading">
+
+                <span class="section-number">02</span>
+
+                <h2>Education</h2>
+
+            </div>
+
+            <div class="cv-card">
+
+                <div class="timeline">
+
+
+                    <!-- PhD -->
+
+                    <article class="edu-item">
+
+                        <span class="date-badge">
+                            2025 – PRESENT
+                        </span>
+
+                        <div class="edu-details">
+
+                            <h3>
+                                Ph.D. in Physics
+                            </h3>
+
+                            <p class="institution">
+                                National Institute of Technology Calicut
+                            </p>
+
+                            <ul>
+
+                                <li>
+                                    Under the supervision of
+                                    Dr. Ram Ajor Maurya
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- MSc -->
+
+                    <article class="edu-item">
+
+                        <span class="date-badge">
+                            2020 – 2022
+                        </span>
+
+                        <div class="edu-details">
+
+                            <h3>
+                                M.Sc. Physics
+                            </h3>
+
+                            <p class="institution">
+                                National Institute of Technology Tiruchirappalli
+                            </p>
+
+                            <div class="thesis-card">
+
+                                <span class="thesis-label">
+                                    Master's Thesis
+                                </span>
+
+                                <p>
+                                    Effect of dipolar interaction on the
+                                    heating characteristics of Mn-doped
+                                    Fe<sub>3</sub>O<sub>4</sub>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- BSc -->
+
+                    <article class="edu-item">
+
+                        <span class="date-badge">
+                            2017 – 2020
+                        </span>
+
+                        <div class="edu-details">
+
+                            <h3>
+                                B.Sc. Physics
+                            </h3>
+
+                            <p class="institution">
+                                Hindu College, University of Delhi
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESEARCH INTERESTS -->
+
+        <section class="cv-section">
+
+            <div class="section-heading">
+
+                <span class="section-number">03</span>
+
+                <h2>Research Interests</h2>
+
+            </div>
+
+            <div class="cv-card">
+
+                <div class="interest-list">
+
+                    <span class="interest-item">
+                        Condensed Matter Physics
+                    </span>
+
+                    <span class="interest-item">
+                        Materials Science
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Fathima Shirin P T.
+            All rights reserved.
+        </p>
+
+    </footer>
+
 
 </body>
+
 </html>
