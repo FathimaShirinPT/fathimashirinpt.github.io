@@ -4,21 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-        content="Curriculum Vitae of Fathima Shirin P T, Physics researcher at National Institute of Technology Calicut.">
-
+    <meta name="description" content="Academic website of Fathima Shirin P T, Ph.D. Scholar in Physics at NIT Calicut.">
     <meta name="author" content="Fathima Shirin P T">
 
-    <title>Academic CV | Fathima Shirin P T</title>
+    <title>Fathima Shirin P T | Physics Researcher</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
     <script src="theme.js" defer></script>
 
     <style>
@@ -63,17 +58,21 @@
             background: var(--page-bg);
             color: var(--text);
             font-family: 'Nunito Sans', sans-serif;
+            font-size: 16px;
             line-height: 1.7;
-            transition: background 0.3s, color 0.3s;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         a {
             color: var(--accent);
+            text-decoration: none;
         }
 
-        /* NAVIGATION */
+        a:hover {
+            color: var(--purple);
+        }
 
-        header {
+        .site-header {
             position: sticky;
             top: 0;
             z-index: 100;
@@ -81,14 +80,14 @@
             border-bottom: 1px solid var(--border);
         }
 
-        nav {
+        .nav-container {
             max-width: 1120px;
             margin: auto;
-            min-height: 76px;
-            padding: 12px 28px;
+            padding: 15px 28px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
         }
 
         .brand {
@@ -96,30 +95,27 @@
             font-family: 'Lora', serif;
             font-size: 19px;
             font-weight: 700;
-            text-decoration: none;
         }
 
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 25px;
+            gap: 22px;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 24px;
             list-style: none;
             padding: 0;
             margin: 0;
         }
 
         .nav-links a {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.9rem;
+            color: var(--text);
+            font-size: 14px;
             font-weight: 700;
-            transition: color 0.2s;
         }
 
         .nav-links a:hover,
@@ -128,572 +124,467 @@
         }
 
         .theme-toggle {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
             border: 1px solid var(--border);
             background: var(--soft);
             color: var(--text);
+            border-radius: 50px;
+            padding: 8px 13px;
             cursor: pointer;
-            font-size: 1rem;
+            font: inherit;
+            font-size: 13px;
         }
 
         .theme-toggle:hover {
             border-color: var(--purple);
         }
 
-        /* MAIN CONTAINER */
-
-        main {
-            max-width: 1000px;
+        .hero {
+            max-width: 1120px;
             margin: auto;
-            padding: 65px 28px 85px;
-        }
-
-        /* PAGE HEADER */
-
-        .page-intro {
-            margin-bottom: 42px;
-            padding-bottom: 30px;
-            border-bottom: 1px solid var(--border);
+            padding: 90px 28px 80px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.8fr;
+            align-items: center;
+            gap: 65px;
         }
 
         .eyebrow {
-            color: var(--purple);
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .page-intro h1 {
-            font-family: 'Lora', serif;
-            font-size: clamp(2.5rem, 5vw, 3.7rem);
-            font-weight: 500;
-            color: var(--navy);
-            margin: 10px 0;
-            line-height: 1.2;
-        }
-
-        .page-intro p {
-            color: var(--muted);
-            font-size: 1rem;
-            margin: 0;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
-
-        .academic-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 30px;
             background: var(--soft);
-            color: var(--navy);
             border: 1px solid var(--border);
-            border-radius: 30px;
-            padding: 8px 14px;
-            font-size: 0.83rem;
-            font-weight: 700;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
         }
 
-        .pdf-button {
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+            color: var(--navy);
+            line-height: 1.3;
+        }
+
+        h1 {
+            margin: 22px 0 16px;
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 600;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.85;
+        }
+
+        .hero-description strong {
+            color: var(--text);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: var(--accent);
-            color: white;
-            padding: 11px 20px;
+            justify-content: center;
+            padding: 12px 23px;
             border-radius: 30px;
-            text-decoration: none;
-            font-size: 0.87rem;
+            font-size: 14px;
             font-weight: 800;
-            transition: 0.25s;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        .pdf-button:hover {
-            background: var(--purple);
-            color: white;
+        .btn:hover {
             transform: translateY(-2px);
         }
 
-        .pdf-button svg {
-            width: 19px;
-            height: 19px;
-            fill: currentColor;
+        .btn-primary {
+            background: var(--accent);
+            color: white;
         }
 
-        /* CV SECTIONS */
-
-        .cv-section {
-            margin-bottom: 42px;
+        .btn-primary:hover {
+            background: #4059E5;
+            color: white;
         }
 
-        .section-heading {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-
-        .section-number {
-            width: 36px;
-            height: 36px;
-            display: grid;
-            place-items: center;
-            background: var(--soft);
-            color: var(--accent);
+        .btn-secondary {
             border: 1px solid var(--border);
-            border-radius: 50%;
-            font-size: 0.8rem;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
-
-        .section-heading h2 {
-            font-family: 'Lora', serif;
-            font-size: 1.75rem;
-            font-weight: 500;
-            color: var(--navy);
-            margin: 0;
-        }
-
-        /* INFORMATION CARD */
-
-        .cv-card {
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        .profile-wrapper {
+            position: relative;
+            max-width: 340px;
+            margin: auto;
+        }
+
+        .profile-frame {
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            padding: 10px;
+            border: 2px solid var(--purple);
+            border-radius: 18px;
+            background: var(--surface);
             box-shadow: var(--shadow);
         }
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: 190px 1fr;
-            row-gap: 20px;
-            column-gap: 25px;
-        }
-
-        .info-label {
-            color: var(--muted);
-            font-size: 0.88rem;
-            font-weight: 700;
-        }
-
-        .info-value {
-            color: var(--text);
-            font-size: 0.94rem;
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-
-        .info-value a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .info-value a:hover {
-            color: var(--purple);
-            text-decoration: underline;
-        }
-
-        /* EDUCATION TIMELINE */
-
-        .timeline {
-            position: relative;
-            margin-left: 15px;
-            padding-left: 32px;
-            border-left: 2px solid var(--border);
-        }
-
-        .edu-item {
-            position: relative;
-            margin-bottom: 32px;
-        }
-
-        .edu-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .edu-item::before {
-            content: "";
-            position: absolute;
-            left: -40px;
-            top: 7px;
-            width: 14px;
-            height: 14px;
-            background: var(--surface);
-            border: 3px solid var(--purple);
-            border-radius: 50%;
-        }
-
-        .date-badge {
-            display: inline-block;
-            background: var(--soft);
-            color: var(--accent);
-            padding: 5px 12px;
-            border-radius: 30px;
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 0.7px;
-            margin-bottom: 10px;
-        }
-
-        .edu-details h3 {
-            font-family: 'Lora', serif;
-            color: var(--navy);
-            font-size: 1.3rem;
-            font-weight: 500;
-            margin: 0 0 5px;
-        }
-
-        .institution {
-            color: var(--muted);
-            font-size: 0.91rem;
-            font-weight: 700;
-            margin: 0 0 12px;
-        }
-
-        .edu-details ul {
-            margin: 10px 0 0;
-            padding-left: 20px;
-        }
-
-        .edu-details li {
-            color: var(--muted);
-            font-size: 0.91rem;
-            line-height: 1.8;
-        }
-
-        /* THESIS */
-
-        .thesis-card {
-            background: var(--soft);
-            padding: 22px;
-            border-radius: 12px;
-            border-left: 4px solid var(--purple);
-            margin-top: 14px;
-        }
-
-        .thesis-label {
+        .profile-img {
             display: block;
-            color: var(--purple);
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 10px;
         }
 
-        .thesis-card p {
-            color: var(--text);
-            font-family: 'Lora', serif;
-            font-size: 1.1rem;
-            line-height: 1.7;
+        .profile-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 18px;
+            left: 18px;
+            border: 2px solid var(--cyan);
+            border-radius: 18px;
+            z-index: 1;
+        }
+
+        .section {
+            max-width: 1120px;
+            margin: auto;
+            padding: 65px 28px;
+        }
+
+        .section-heading {
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
             margin: 0;
         }
 
-        /* RESEARCH INTERESTS */
-
-        .interest-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .interest-item {
-            background: var(--soft);
-            color: var(--navy);
+        .about-card {
+            padding: 30px;
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 30px;
-            padding: 11px 18px;
-            font-size: 0.88rem;
-            font-weight: 700;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
         }
 
-        .interest-item:nth-child(2) {
-            border-color: #C9B9EF;
+        .about-card p {
+            margin: 0;
+            color: var(--muted);
         }
 
-        /* FOOTER */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .research-card {
+            padding: 27px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease;
+        }
+
+        .research-card:nth-child(1) {
+            border-top: 4px solid var(--accent);
+        }
+
+        .research-card:nth-child(2) {
+            border-top: 4px solid var(--purple);
+        }
+
+        .research-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .research-card h3 {
+            margin: 0 0 10px;
+            font-size: 21px;
+        }
+
+        .research-card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .affiliation {
+            padding: 25px 28px;
+            background: var(--soft);
+            border-left: 4px solid var(--cyan);
+            border-radius: 12px;
+        }
+
+        .affiliation h3 {
+            margin: 0 0 7px;
+            font-size: 21px;
+        }
+
+        .affiliation p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .contact-card {
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-card p {
+            color: var(--muted);
+        }
+
+        .contact-email {
+            display: inline-block;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
 
         footer {
+            margin-top: 40px;
+            padding: 28px;
             border-top: 1px solid var(--border);
             background: var(--surface);
-            color: var(--muted);
-            padding: 25px;
             text-align: center;
-            font-size: 0.83rem;
+            color: var(--muted);
+            font-size: 13px;
         }
 
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 650px) {
-            main {
-                padding: 40px 20px 60px;
+        @media (max-width: 760px) {
+            .nav-container {
+                padding: 13px 20px;
+                flex-wrap: wrap;
             }
 
-            nav {
-                padding: 12px 18px;
-                flex-wrap: wrap;
+            .nav-right {
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 55px 24px 60px;
+                gap: 45px;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .profile-wrapper {
+                max-width: 270px;
+            }
+
+            .section {
+                padding: 45px 22px;
+            }
+
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .nav-container {
                 justify-content: center;
             }
 
             .nav-right {
-                gap: 14px;
+                width: 100%;
+                justify-content: center;
             }
 
             .nav-links {
-                gap: 17px;
+                gap: 16px;
             }
 
-            .nav-links a {
-                font-size: 0.82rem;
+            .theme-toggle {
+                padding: 7px 10px;
             }
 
-            .cv-card {
-                padding: 22px 18px;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-                row-gap: 5px;
-            }
-
-            .info-value {
-                margin-bottom: 13px;
-            }
-
-            .header-actions {
-                align-items: flex-start;
-                flex-direction: column;
+            h1 {
+                font-size: 38px;
             }
 
             .section-heading h2 {
-                font-size: 1.5rem;
-            }
-
-            .timeline {
-                margin-left: 9px;
-                padding-left: 27px;
-            }
-
-            .edu-item::before {
-                left: -35px;
-            }
-
-            .edu-details h3 {
-                font-size: 1.18rem;
-            }
-        }
-
-        @media print {
-            header,
-            footer,
-            .pdf-button {
-                display: none !important;
-            }
-
-            body {
-                background: white;
-                color: black;
-            }
-
-            main {
-                max-width: 100%;
-                padding: 0;
-            }
-
-            .cv-card {
-                box-shadow: none;
-                break-inside: avoid;
-            }
-
-            .cv-section {
-                break-inside: avoid;
+                font-size: 27px;
             }
         }
     </style>
 </head>
 
 <body>
-
-    <header>
-        <nav>
+    <header class="site-header">
+        <div class="nav-container">
             <a href="index.html" class="brand">Fathima Shirin P T</a>
 
             <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="cv.html" class="active">CV</a></li>
-                </ul>
+                <nav aria-label="Main navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="cv.html">CV</a></li>
+                    </ul>
+                </nav>
 
-                <button
-                    class="theme-toggle"
-                    id="themeBtn"
+                <button class="theme-toggle"
                     onclick="toggleTheme()"
-                    aria-label="Toggle theme">
+                    aria-label="Toggle dark mode">
                     ☾ / ☀
                 </button>
             </div>
-        </nav>
+        </div>
     </header>
 
     <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">Physics Researcher · Ph.D. Scholar</span>
 
-        <section class="page-intro">
-            <span class="eyebrow">Academic Profile</span>
+                <h1>Hello, I'm<br>Fathima Shirin P T.</h1>
 
-            <h1>Curriculum Vitae</h1>
+                <p class="hero-description">
+                    I am a Physics researcher interested in
+                    <strong>condensed matter physics</strong> and
+                    <strong>materials science</strong>. I am currently pursuing
+                    my Ph.D. in Physics at the National Institute of Technology
+                    Calicut.
+                </p>
 
-            <p>
-                Academic background, research interests
-                and educational qualifications.
-            </p>
-
-            <div class="header-actions">
-                <div class="academic-tag">
-                    ⚛ Physics Researcher
+                <div class="hero-buttons">
+                    <a href="cv.html" class="btn btn-primary">Explore my CV</a>
+                    <a href="projects.html" class="btn btn-secondary">My projects</a>
                 </div>
+            </div>
 
-                <a href="resume.pdf" class="pdf-button" download>
-                    <svg viewBox="0 0 24 24">
-                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9.5 8.5c0 .8-.7 1.5-1.5 1.5H7v2H5.5V9H8c.8 0 1.5.7 1.5 1.5v1zm5 2c0 .8-.7 1.5-1.5 1.5h-2.5V9H13c.8 0 1.5.7 1.5 1.5v3zm4-3.5h-3v1.5h2v1.5h-2V15h-1.5V9h4.5v1.5z"/>
-                    </svg>
-                    Download CV
+            <div class="profile-wrapper">
+                <div class="profile-decoration"></div>
+                <div class="profile-frame">
+                    <img src="profile.jpg"
+                         alt="Portrait of Fathima Shirin P T"
+                         class="profile-img">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="section-heading">
+                <h2>A little about me</h2>
+                <p>My academic journey and research interests.</p>
+            </div>
+
+            <div class="about-card">
+                <p>
+                    I am a Physics researcher with an academic background in
+                    physics and a growing interest in understanding the
+                    properties and behaviour of materials. My interests lie
+                    particularly in condensed matter physics and materials
+                    science. I enjoy learning, exploring scientific ideas,
+                    and developing my research skills.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="research">
+            <div class="section-heading">
+                <h2>Research interests</h2>
+                <p>Areas of physics that I am interested in exploring.</p>
+            </div>
+
+            <div class="research-grid">
+                <article class="research-card">
+                    <h3>Condensed Matter Physics</h3>
+                    <p>
+                        Exploring the physical properties and behaviour of
+                        condensed matter systems.
+                    </p>
+                </article>
+
+                <article class="research-card">
+                    <h3>Materials Science</h3>
+                    <p>
+                        Understanding material properties, interactions,
+                        and their underlying physical mechanisms.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="affiliation">
+            <div class="section-heading">
+                <h2>Current affiliation</h2>
+            </div>
+
+            <div class="affiliation">
+                <h3>National Institute of Technology Calicut</h3>
+                <p>Ph.D. Scholar in Physics · 2025–Present</p>
+                <p>Supervisor: Dr. Ram Ajor Maurya</p>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="section-heading">
+                <h2>Get in touch</h2>
+                <p>For academic enquiries and communication.</p>
+            </div>
+
+            <div class="contact-card">
+                <p>
+                    Feel free to reach out to me through my academic email.
+                </p>
+
+                <a class="contact-email"
+                   href="mailto:fathima_p250546ph@nitc.ac.in">
+                    fathima_p250546ph@nitc.ac.in
                 </a>
             </div>
         </section>
-
-        <section class="cv-section">
-            <div class="section-heading">
-                <span class="section-number">01</span>
-                <h2>General Information</h2>
-            </div>
-
-            <div class="cv-card">
-                <div class="info-grid">
-
-                    <div class="info-label">Full Name</div>
-                    <div class="info-value">Fathima Shirin P T</div>
-
-                    <div class="info-label">Current Position</div>
-                    <div class="info-value">Ph.D. Scholar in Physics</div>
-
-                    <div class="info-label">Current Affiliation</div>
-                    <div class="info-value">
-                        National Institute of Technology Calicut
-                    </div>
-
-                    <div class="info-label">E-mail</div>
-                    <div class="info-value">
-                        <a href="mailto:fathima_p250546ph@nitc.ac.in">
-                            fathima_p250546ph@nitc.ac.in
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="cv-section">
-            <div class="section-heading">
-                <span class="section-number">02</span>
-                <h2>Education</h2>
-            </div>
-
-            <div class="cv-card">
-                <div class="timeline">
-
-                    <article class="edu-item">
-                        <span class="date-badge">2025 – PRESENT</span>
-
-                        <div class="edu-details">
-                            <h3>Ph.D. in Physics</h3>
-
-                            <p class="institution">
-                                National Institute of Technology Calicut
-                            </p>
-
-                            <ul>
-                                <li>
-                                    Under the supervision of
-                                    Dr. Ram Ajor Maurya
-                                </li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="edu-item">
-                        <span class="date-badge">2020 – 2022</span>
-
-                        <div class="edu-details">
-                            <h3>M.Sc. Physics</h3>
-
-                            <p class="institution">
-                                National Institute of Technology Tiruchirappalli
-                            </p>
-
-                            <div class="thesis-card">
-                                <span class="thesis-label">Master's Thesis</span>
-
-                                <p>
-                                    Effect of dipolar interaction on the
-                                    heating characteristics of Mn-doped
-                                    Fe<sub>3</sub>O<sub>4</sub>
-                                </p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="edu-item">
-                        <span class="date-badge">2017 – 2020</span>
-
-                        <div class="edu-details">
-                            <h3>B.Sc. Physics</h3>
-
-                            <p class="institution">
-                                Hindu College, University of Delhi
-                            </p>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="cv-section">
-            <div class="section-heading">
-                <span class="section-number">03</span>
-                <h2>Research Interests</h2>
-            </div>
-
-            <div class="cv-card">
-                <div class="interest-list">
-                    <span class="interest-item">
-                        Condensed Matter Physics
-                    </span>
-
-                    <span class="interest-item">
-                        Materials Science
-                    </span>
-                </div>
-            </div>
-        </section>
-
     </main>
 
     <footer>
-        <p>© 2026 Fathima Shirin P T. All rights reserved.</p>
+        <p>© 2026 Fathima Shirin P T · Academic Portfolio</p>
     </footer>
-
 </body>
 </html>
