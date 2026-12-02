@@ -1,145 +1,640 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fathima Shirin PT | Physics Researcher</title>
-  <meta name="description" content="Portfolio of Fathima Shirin PT — Physics Researcher specializing in solar physics, atmospheric boundary layer studies, and magnetic nanoparticle systems." />
-  <link rel="stylesheet" href="style.css" />
-  <script src="theme.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Fathima Shirin P T, Ph.D. Scholar and Physics Researcher at National Institute of Technology Calicut.">
+    <meta name="author" content="Fathima Shirin P T">
+    <title>Fathima Shirin P T | Physics Researcher</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=7">
+    <script src="theme.js" defer></script>
+
+    <style>
+        :root {
+            --page-bg: #F5F6FC;
+            --surface: #FFFFFF;
+            --text: #252B50;
+            --muted: #68708D;
+            --navy: #344A9A;
+            --accent: #536DFE;
+            --purple: #9275DB;
+            --cyan: #79DCEB;
+            --border: #E1E5F5;
+            --soft: #ECEEFF;
+            --shadow: 0 10px 30px rgba(40, 50, 110, 0.07);
+        }
+
+        [data-theme="dark"] {
+            --page-bg: #171D3B;
+            --surface: #252B50;
+            --text: #F5F6FC;
+            --muted: #B8C0DE;
+            --navy: #AAB9FF;
+            --accent: #79DCEB;
+            --purple: #B49AEF;
+            --cyan: #79DCEB;
+            --border: #394269;
+            --soft: #303960;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: var(--text);
+            font-family: 'Nunito Sans', sans-serif;
+            line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        /* NAVIGATION */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1120px;
+            margin: auto;
+            min-height: 76px;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            color: var(--navy);
+            font-family: 'Lora', serif;
+            font-size: 19px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--soft);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--purple);
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 65px 28px 85px;
+        }
+
+        /* HERO / INTRO */
+        .page-intro {
+            margin-bottom: 48px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            color: var(--purple);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .page-intro h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(2.5rem, 5vw, 3.7rem);
+            font-weight: 500;
+            color: var(--navy);
+            margin: 10px 0 12px;
+            line-height: 1.2;
+        }
+
+        .hero-lead {
+            color: var(--text);
+            font-size: 1.05rem;
+            max-width: 780px;
+            margin: 0 0 24px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .academic-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--soft);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #FFFFFF;
+            padding: 11px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 800;
+            transition: 0.25s;
+        }
+
+        .btn-primary:hover {
+            background: var(--purple);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            padding: 11px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 800;
+            transition: 0.25s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--purple);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        .cv-section {
+            margin-bottom: 44px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .section-number {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: var(--soft);
+            color: var(--accent);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .section-heading h2 {
+            font-family: 'Lora', serif;
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .cv-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            margin-left: 15px;
+            padding-left: 32px;
+            border-left: 2px solid var(--border);
+        }
+
+        .edu-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-item::before {
+            content: "";
+            position: absolute;
+            left: -40px;
+            top: 7px;
+            width: 14px;
+            height: 14px;
+            background: var(--surface);
+            border: 3px solid var(--purple);
+            border-radius: 50%;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: var(--soft);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            margin-bottom: 8px;
+        }
+
+        .edu-details h3 {
+            font-family: 'Lora', serif;
+            color: var(--navy);
+            font-size: 1.28rem;
+            font-weight: 500;
+            margin: 0 0 4px;
+        }
+
+        .institution {
+            color: var(--muted);
+            font-size: 0.91rem;
+            font-weight: 700;
+            margin: 0 0 10px;
+        }
+
+        .edu-details ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+
+        .edu-details li {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        /* ACHIEVEMENTS & SKILLS */
+        .achievements-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .achievements-list li {
+            color: var(--text);
+            font-size: 0.94rem;
+            margin-bottom: 10px;
+        }
+
+        .achievements-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .interest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .interest-item {
+            background: var(--soft);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 10px 18px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        /* CONTACT BAR */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .contact-box {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+
+        .contact-label {
+            display: block;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            padding: 25px;
+            text-align: center;
+            font-size: 0.83rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 650px) {
+            main {
+                padding: 40px 20px 60px;
+            }
+
+            nav {
+                padding: 12px 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-right {
+                gap: 14px;
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            .cv-card {
+                padding: 22px 18px;
+            }
+
+            .section-heading h2 {
+                font-size: 1.5rem;
+            }
+
+            .timeline {
+                margin-left: 9px;
+                padding-left: 27px;
+            }
+
+            .edu-item::before {
+                left: -35px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">Fathima Shirin PT</a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="cv.html">CV</a></li>
-        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-      </ul>
-      <button id="theme-toggle" aria-label="Toggle color theme">Theme</button>
-    </nav>
-  </header>
 
-  <main class="container">
-    <!-- Hero / About Section -->
-    <section id="about" class="hero">
-      <h1>Fathima Shirin PT</h1>
-      <p class="subtitle">Physics Researcher | CSIR-NET JRF & GATE Qualified</p>
-      <p class="summary">
-        Motivated Physics researcher with a strong foundation in experimental characterization, 
-        nanomaterials, and quantitative data analysis. Backed by top national academic credentials 
-        (CSIR-NET JRF, GATE) and hands-on research experience in solar physics and magnetic 
-        nanoparticle systems. Eager to apply computational and experimental expertise to advance 
-        innovative research in materials science.
-      </p>
-      <div class="cta-buttons">
-        <a href="projects.html" class="btn primary">Explore Research Projects</a>
-        <a href="resume.pdf" class="btn secondary" target="_blank" rel="noopener">Download Resume</a>
-      </div>
-    </section>
+    <header>
+        <nav>
+            <a href="index.html" class="brand">Fathima Shirin P T</a>
 
-    <!-- Research & Teaching Experience -->
-    <section id="experience" class="section">
-      <h2>Experience</h2>
-      
-      <article class="card">
-        <div class="card-header">
-          <h3>Research Fellow — National Institute of Technology, Calicut</h3>
-          <span class="date">Oct 2025 – Jun 2026 | Calicut</span>
-        </div>
-        <ul>
-          <li>Investigated the solar interior by analyzing high-resolution solar data to map subsurface structures and dynamics.</li>
-        </ul>
-      </article>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="cv.html">CV</a></li>
+                </ul>
 
-      <article class="card">
-        <div class="card-header">
-          <h3>Research Fellow — Vikram Sarabhai Space Centre, ISRO</h3>
-          <span class="date">Dec 2022 – Jun 2025 | Thiruvananthapuram</span>
-        </div>
-        <ul>
-          <li>Conducted boundary layer experiments as part of the Network of Observatories for Boundary Layer Experiments (NOBLE).</li>
-          <li>Analyzed ground-based observations to quantify the effect of clouds on surface radiation balance over a tropical station.</li>
-        </ul>
-      </article>
+                <button
+                    class="theme-toggle"
+                    id="themeBtn"
+                    onclick="toggleTheme()"
+                    aria-label="Toggle theme">
+                    ☾ / ☀
+                </button>
+            </div>
+        </nav>
+    </header>
 
-      <article class="card">
-        <div class="card-header">
-          <h3>Physics Faculty — Prepwise Learning Platform</h3>
-          <span class="date">Aug 2022 – Dec 2022 | Kozhikode</span>
-        </div>
-        <ul>
-          <li>Taught Physics to undergraduate students preparing for competitive entrance exams through online video lectures and problem-solving sessions.</li>
-        </ul>
-      </article>
-    </section>
+    <main>
+        <!-- HERO / ABOUT -->
+        <section class="page-intro">
+            <span class="eyebrow">Ph.D. Scholar & Physics Researcher</span>
+            <h1>Fathima Shirin P T</h1>
+            <p class="hero-lead">
+                Motivated Physics researcher at the National Institute of Technology Calicut with a strong
+                foundation in experimental characterization, nanomaterials, and quantitative data analysis.
+                Backed by top national credentials (CSIR-NET JRF, GATE) and hands-on research experience
+                in solar physics, atmospheric boundary layer radiation, and magnetic nanoparticle systems.
+            </p>
 
-    <!-- Education -->
-    <section id="education" class="section">
-      <h2>Education</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>M.Sc. Physics</h3>
-          <p class="institution">National Institute of Technology, Tiruchirappalli</p>
-          <p class="meta">Sep 2020 – May 2022 | <strong>8.91 CGPA</strong></p>
-        </article>
+            <div class="badge-row">
+                <span class="academic-tag">⚛ NIT Calicut</span>
+                <span class="academic-tag">CSIR-NET JRF Qualified</span>
+                <span class="academic-tag">GATE Physics Qualified</span>
+                <span class="academic-tag">DST INSPIRE Scholar</span>
+            </div>
 
-        <article class="card">
-          <h3>B.Sc. Physics (Honors)</h3>
-          <p class="institution">Hindu College, University of Delhi</p>
-          <p class="meta">Jul 2017 – May 2020 | <strong>9.041 CGPA</strong></p>
-        </article>
+            <div class="cta-row">
+                <a href="projects.html" class="btn-primary">View Research Projects</a>
+                <a href="cv.html" class="btn-secondary">Academic CV</a>
+                <a href="resume.pdf" class="btn-secondary" download>Download Resume (PDF)</a>
+            </div>
+        </section>
 
-        <article class="card">
-          <h3>Higher Secondary (Class XII)</h3>
-          <p class="institution">CGVHSS, Calicut, Kerala</p>
-          <p class="meta">Jun 2015 – Mar 2017 | <strong>97.0% Marks</strong> (School Topper)</p>
-        </article>
+        <!-- RESEARCH & TEACHING EXPERIENCE -->
+        <section class="cv-section">
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <h2>Research & Teaching Experience</h2>
+            </div>
 
-        <article class="card">
-          <h3>AISSE (Class X)</h3>
-          <p class="institution">Jawahar Navodaya Vidyalaya, Calicut, Kerala</p>
-          <p class="meta">Jul 2010 – Mar 2015 | <strong>10.0 CGPA</strong></p>
-        </article>
-      </div>
-    </section>
+            <div class="cv-card">
+                <div class="timeline">
+                    <article class="edu-item">
+                        <span class="date-badge">OCT 2025 – JUN 2026</span>
+                        <div class="edu-details">
+                            <h3>Research Fellow</h3>
+                            <p class="institution">National Institute of Technology, Calicut</p>
+                            <ul>
+                                <li>Investigated the solar interior by analyzing high-resolution solar data to map subsurface structures and dynamics.</li>
+                            </ul>
+                        </div>
+                    </article>
 
-    <!-- Key Achievements -->
-    <section id="achievements" class="section">
-      <h2>Honors & National Qualifications</h2>
-      <ul class="achievements-list">
-        <li><strong>Joint CSIR-UGC NET (Jul 2026):</strong> Qualified for Junior Research Fellowship (JRF) in Physical Sciences.</li>
-        <li><strong>GATE Physics (2026 & 2022):</strong> Qualified via IIT Guwahati (2026) and IIT Kharagpur (2022).</li>
-        <li><strong>Joint CSIR-UGC NET (Jun 2023):</strong> Qualified for Lectureship (LS) in Physical Sciences.</li>
-        <li><strong>Academic Proficiency Prize:</strong> Secured 3rd Rank in the Department of Physics at NIT Tiruchirappalli (2020–21).</li>
-        <li><strong>IIT JAM Physics (2020):</strong> Qualified via IIT Kanpur.</li>
-        <li><strong>INSPIRE Scholar:</strong> Department of Science and Technology (DST), Govt. of India.</li>
-        <li><strong>NPTEL Course Topper:</strong> Topper in <em>Fluid Dynamics for Astrophysics</em> (IISER Pune).</li>
-      </ul>
-    </section>
+                    <article class="edu-item">
+                        <span class="date-badge">DEC 2022 – JUN 2025</span>
+                        <div class="edu-details">
+                            <h3>Research Fellow</h3>
+                            <p class="institution">Vikram Sarabhai Space Centre (VSSC), ISRO — Thiruvananthapuram</p>
+                            <ul>
+                                <li>Conducted boundary layer experiments as part of the Network of Observatories for Boundary Layer Experiments (NOBLE).</li>
+                                <li>Analyzed ground-based observational datasets and quantified the effect of clouds on surface radiation balance over a tropical station.</li>
+                            </ul>
+                        </div>
+                    </article>
 
-    <!-- Technical Skills -->
-    <section id="skills" class="section">
-      <h2>Technical & Computational Skills</h2>
-      <div class="skills-tags">
-        <span class="tag">MATLAB</span>
-        <span class="tag">IDL</span>
-        <span class="tag">COMSOL</span>
-        <span class="tag">LabVIEW</span>
-        <span class="tag">Scilab</span>
-        <span class="tag">LaTeX</span>
-        <span class="tag">MS Office</span>
-      </div>
-    </section>
-  </main>
+                    <article class="edu-item">
+                        <span class="date-badge">AUG 2022 – DEC 2022</span>
+                        <div class="edu-details">
+                            <h3>Physics Faculty</h3>
+                            <p class="institution">Prepwise Learning Platform — Kozhikode</p>
+                            <ul>
+                                <li>Taught Physics to undergraduate students preparing for competitive national entrance examinations through online lectures and problem-solving sessions.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-  <footer>
-    <div class="container">
-      <p>Contact: <a href="mailto:fathimashirinnov8@gmail.com">fathimashirinnov8@gmail.com</a> | Phone: +91 8301927899</p>
-      <p>© 2026 Fathima Shirin PT</p>
-    </div>
-  </footer>
+        <!-- HONORS & CREDENTIALS -->
+        <section class="cv-section">
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <h2>National Qualifications & Honors</h2>
+            </div>
+
+            <div class="cv-card">
+                <ul class="achievements-list">
+                    <li><strong>Joint CSIR-UGC NET (Jul 2026):</strong> Qualified for Junior Research Fellowship (JRF) in Physical Sciences.</li>
+                    <li><strong>GATE Physics (2026 & 2022):</strong> Qualified via IIT Guwahati (2026) and IIT Kharagpur (2022).</li>
+                    <li><strong>Joint CSIR-UGC NET (Jun 2023):</strong> Qualified for Lectureship (LS) in Physical Sciences.</li>
+                    <li><strong>Academic Proficiency Prize:</strong> Secured 3rd Rank in the Department of Physics at NIT Tiruchirappalli (2020–21).</li>
+                    <li><strong>IIT JAM Physics (2020):</strong> Qualified via IIT Kanpur.</li>
+                    <li><strong>INSPIRE Scholar:</strong> Department of Science and Technology (DST), Government of India.</li>
+                    <li><strong>NPTEL Course Topper:</strong> Topper in <em>Fluid Dynamics for Astrophysics</em> (IISER Pune).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- COMPUTATIONAL & TECHNICAL SKILLS -->
+        <section class="cv-section">
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <h2>Technical & Computational Skills</h2>
+            </div>
+
+            <div class="cv-card">
+                <div class="interest-list">
+                    <span class="interest-item">MATLAB</span>
+                    <span class="interest-item">IDL</span>
+                    <span class="interest-item">COMSOL</span>
+                    <span class="interest-item">LabVIEW</span>
+                    <span class="interest-item">Scilab</span>
+                    <span class="interest-item">LaTeX</span>
+                    <span class="interest-item">MS Office</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="cv-section">
+            <div class="section-heading">
+                <span class="section-number">04</span>
+                <h2>Contact</h2>
+            </div>
+
+            <div class="cv-card">
+                <div class="contact-grid">
+                    <div class="contact-box">
+                        <span class="contact-label">Academic Email</span>
+                        <div class="contact-value">
+                            <a href="mailto:fathima_p250546ph@nitc.ac.in">fathima_p250546ph@nitc.ac.in</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <span class="contact-label">Personal Email</span>
+                        <div class="contact-value">
+                            <a href="mailto:fathimashirinnov8@gmail.com">fathimashirinnov8@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <span class="contact-label">Affiliation</span>
+                        <div class="contact-value">Department of Physics, NIT Calicut</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Fathima Shirin P T. All rights reserved.</p>
+    </footer>
+
 </body>
 </html>
