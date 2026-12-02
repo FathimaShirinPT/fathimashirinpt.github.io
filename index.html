@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
     <script src="theme.js" defer></script>
 
     <style>
@@ -292,6 +292,9 @@
         .edu-item {
             position: relative;
             margin-bottom: 30px;
+            grid-template-columns: 205px 1fr !important;
+            column-gap: 24px !important;
+            align-items: start;
         }
 
         .edu-item:last-child {
@@ -311,14 +314,19 @@
         }
 
         .date-badge {
-            display: inline-block;
-            background: var(--soft);
-            color: var(--accent);
-            padding: 5px 12px;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            width: 100%;
+            max-width: 205px;
+            background: var(--soft) !important;
+            color: var(--accent) !important;
+            padding: 6px 16px !important;
             border-radius: 30px;
             font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             margin-bottom: 8px;
         }
 
@@ -390,6 +398,17 @@
         }
 
         /* RESPONSIVE */
+        @media (max-width: 750px) {
+            .edu-item {
+                grid-template-columns: 1fr !important;
+            }
+
+            .date-badge {
+                width: fit-content;
+                max-width: none;
+            }
+        }
+
         @media (max-width: 650px) {
             main {
                 padding: 40px 20px 60px;
